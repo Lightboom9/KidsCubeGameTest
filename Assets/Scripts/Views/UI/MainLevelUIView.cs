@@ -8,6 +8,9 @@ namespace KCGT.Views.UI
         [SerializeField]
         private CubeScrollElementView[] _cubeScrollElementViews;
 
+        [SerializeField]
+        private DraggedCubeView _draggedCubeView;
+
         protected override void OnAttached()
         {
             base.OnAttached();
@@ -25,6 +28,8 @@ namespace KCGT.Views.UI
                     _cubeScrollElementViews[i].gameObject.SetActive(false);
                 }
             }
+
+            Bind(_draggedCubeView, _presenter.draggedCubePresenter);
         }
     }
 }

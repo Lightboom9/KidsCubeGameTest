@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using KCGT.Presenters;
+using UniRx;
 using UnityEngine;
 
 namespace KCGT.Views
@@ -12,6 +14,7 @@ namespace KCGT.Views
     public abstract class BaseView<T> : MonoBehaviour, IView where T : BasePresenter
     {
         private List<IView> _boundViews;
+        private List<IDisposable> _boundSubscriptions;
 
         protected T _presenter;
 
@@ -25,6 +28,13 @@ namespace KCGT.Views
             }
 
             _boundViews.Clear();
+
+            foreach (var subscription in _boundSubscriptions)
+            {
+                subscription.Dispose();
+            }
+
+            _boundSubscriptions.Clear();
         }
 
         public void Attach(T presenter)
@@ -45,14 +55,18 @@ namespace KCGT.Views
 
         protected void Bind<TPresenter>(BaseView<TPresenter> view, TPresenter presenter) where TPresenter : BasePresenter
         {
-            if (_boundViews == null)
-            {
-                _boundViews = new();
-            }
+            _boundViews ??= new();
 
             view.Attach(presenter);
 
             _boundViews.Add(view);
+        }
+
+        protected void Bind<TBind>(IObservable<TBind> observable, Action<TBind> action)
+        {
+            _boundSubscriptions ??= new();
+
+            _boundSubscriptions.Add(observable.Subscribe(action));
         }
     }
 }

@@ -6,10 +6,12 @@
     public class GameController
     {
         public LevelController levels { get; }
+        public CubeDragController drag { get; }
 
         public GameController()
         {
             levels = new LevelController();
+            drag = new CubeDragController();
         }
     }
 }

@@ -9,6 +9,13 @@ namespace KCGT.DependencyInjection
     /// </summary>
     public static class Injector
     {
+        public class Lazy<T> where T : class
+        {
+            private T _instance;
+
+            public T instance => _instance ??= Inject<T>();
+        }
+
         private static Dictionary<Type, object> _objects = new();
 
         public static T Bind<T>(T obj) where T : class

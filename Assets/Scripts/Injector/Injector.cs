@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace KCGT.Injector
+namespace KCGT.DependencyInjection
 {
     /// <summary>
     /// Простейший DI контейнер для синглтонов. Его в этом проекте достаточно

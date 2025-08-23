@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2181753441205835619}
   - component: {fileID: 471211530160149300}
+  - component: {fileID: 2354677873554054325}
   m_Layer: 5
   m_Name: Inventory cube
   m_TagString: Untagged
@@ -45,6 +46,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 779643985843588371}
   m_CullTransparentMesh: 1
+--- !u!114 &2354677873554054325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779643985843588371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 054553f3b2954faea9cfe19cfab3b484, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _cubeImage: {fileID: 1324523618214862930}
 --- !u!1 &8829961394889041766
 GameObject:
   m_ObjectHideFlags: 0

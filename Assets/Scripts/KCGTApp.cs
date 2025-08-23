@@ -1,20 +1,28 @@
 using KCGT.Data;
 using KCGT.Data.ScriptableObjects;
-using KCGT.Injector;
+using KCGT.DependencyInjection;
+using KCGT.Game;
 using UnityEngine;
 
-public class KCGTApp : MonoBehaviour
+namespace KCGT
 {
-    [SerializeField]
-    private LevelDescriptionsScriptableObject _levelDescriptions;
-
-    [SerializeField]
-    private CubeDescriptionsScriptableObject _cubesSettings;
-
-    private void Awake()
+    public class KCGTApp : MonoBehaviour
     {
-        var gameData = Injector.Bind(new GameData());
-        gameData.ReadLevelDescriptionsFromSO(_levelDescriptions);
-        gameData.ReadCubeDescriptionsFromSO(_cubesSettings);
+        [SerializeField]
+        private LevelDescriptionsScriptableObject _levelDescriptions;
+
+        [SerializeField]
+        private CubeDescriptionsScriptableObject _cubesSettings;
+
+        private void Awake()
+        {
+            var gameData = Injector.Bind(new GameData());
+            gameData.ReadLevelDescriptionsFromSO(_levelDescriptions);
+            gameData.ReadCubeDescriptionsFromSO(_cubesSettings);
+
+            var gameController = Injector.Bind(new GameController());
+            // Выбора уровней нет, так что просто хардкодом вызываем наш единственный уровень.
+            gameController.levels.LoadLevel("level_1");
+        }
     }
 }

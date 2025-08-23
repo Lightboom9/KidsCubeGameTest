@@ -313,7 +313,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
-  m_DragThreshold: 10
+  m_DragThreshold: 40
 --- !u!4 &1201135689
 Transform:
   m_ObjectHideFlags: 0
@@ -528,7 +528,27 @@ PrefabInstance:
     - target: {fileID: 2892935849552636430, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
         type: 3}
       propertyPath: m_Name
-      value: LevelUI
+      value: Level UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 3557842377315806956, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3557842377315806956, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3557842377315806956, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3557842377315806956, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3590584749492208252, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
         type: 3}
@@ -675,6 +695,46 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6528841704716397885, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528841704716397885, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528841704716397885, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528841704716397885, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797059187304075317, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797059187304075317, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797059187304075317, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797059187304075317, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7956820219713423874, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -691,6 +751,26 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7956820219713423874, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7988519408611994233, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7988519408611994233, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7988519408611994233, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7988519408611994233, guid: 10ca764f00c1e7c42a63724ccab7d4b1,
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0

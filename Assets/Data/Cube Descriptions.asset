@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a104d71923143b4b6e65b7eddf0514b, type: 3}
+  m_Name: Cube Descriptions
+  m_EditorClassIdentifier: Assembly-CSharp:KCGT.Data:CubesSettingsScriptableObject
+  CubeDescriptions:
+  - Cube: 0
+    CubeSprite: {fileID: 21300000, guid: 27e290ad698209444996c37aad18cc7e, type: 3}
+  - Cube: 1
+    CubeSprite: {fileID: 21300000, guid: 07e9b696581cbd84ab993c5a70b7cb5f, type: 3}
+  - Cube: 2
+    CubeSprite: {fileID: 21300000, guid: a3a4e0b250bcce64899e2b7d9a3fac4e, type: 3}
+  - Cube: 3
+    CubeSprite: {fileID: 21300000, guid: 1472e2c0da05a9c4fa079a5287ae948b, type: 3}
+  - Cube: 4
+    CubeSprite: {fileID: 21300000, guid: 24c5149c93af58c46bd871b43ac1a7ed, type: 3}
+  - Cube: 5
+    CubeSprite: {fileID: 21300000, guid: 36f055c8ab2fa5a44ae6a8a28702b614, type: 3}
+  - Cube: 6
+    CubeSprite: {fileID: 21300000, guid: 12755ffc387cfe845a1d09e3b51cf146, type: 3}
+  - Cube: 7
+    CubeSprite: {fileID: 21300000, guid: abd6217e3ea1d964394e84763249082b, type: 3}
+  - Cube: 8
+    CubeSprite: {fileID: 21300000, guid: 127a016fface7e6428ee4255c88c568f, type: 3}
+  - Cube: 9
+    CubeSprite: {fileID: 21300000, guid: 5aa5069c5dc2c4f4f972d555f9a634fa, type: 3}
+  - Cube: 10
+    CubeSprite: {fileID: 21300000, guid: f0acf8f53f69ac1408b504f9b835ed8d, type: 3}
+  - Cube: 11
+    CubeSprite: {fileID: 21300000, guid: fb7050e11b3e0f44aaa2515d91b60de6, type: 3}
+  - Cube: 12
+    CubeSprite: {fileID: 21300000, guid: 9cea5a2dd51375b4aa4053de6425359c, type: 3}
+  - Cube: 13
+    CubeSprite: {fileID: 21300000, guid: ea0bcbb871b8f5c4f928921e8a9aa7db, type: 3}
+  - Cube: 14
+    CubeSprite: {fileID: 21300000, guid: 4283fd8eda6341a4982cbb20d99c8660, type: 3}
+  - Cube: 15
+    CubeSprite: {fileID: 21300000, guid: ab907badc8cb32641be8588231169a46, type: 3}
+  - Cube: 16
+    CubeSprite: {fileID: 21300000, guid: e9f19290384a4d24891c5b96c2787e4e, type: 3}
+  - Cube: 17
+    CubeSprite: {fileID: 21300000, guid: 6e4e5326f0b07e74d937ccb9018d1b2e, type: 3}
+  - Cube: 18
+    CubeSprite: {fileID: 21300000, guid: b5fea9d3d4fc6c14f9a59afbaa5deabd, type: 3}
+  - Cube: 19
+    CubeSprite: {fileID: 21300000, guid: 80bb813eb99ea264189e0380b4ba9ee1, type: 3}

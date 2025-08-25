@@ -15,6 +15,9 @@ namespace KCGT
         [SerializeField]
         private MainLevelUIView _mainLevelUIView;
 
+        [SerializeField]
+        private BuildZoneView _buildZoneView;
+
         private void Start()
         {
             // В реальной игре можно бы было сделать инжект в конструкторе как обычно, т.к. сцена для уровней
@@ -23,6 +26,7 @@ namespace KCGT
             _gameController = Injector.Inject<GameController>();
 
             _mainLevelUIView.Attach(_gameController.levels.mainLevelUIPresenter);
+            _buildZoneView.Attach(_gameController.levels.buildZonePresenter);
         }
     }
 }

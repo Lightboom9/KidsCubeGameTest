@@ -25,11 +25,6 @@ namespace KCGT.Views.UI
             Bind(_presenter.dragged, OnCubeDragged);
         }
 
-        private void Awake()
-        {
-            _gameObject.SetActive(false);
-        }
-
         private void OnCubeSpriteChanged(Sprite sprite)
         {
             _cubeImage.sprite = sprite;
@@ -42,7 +37,7 @@ namespace KCGT.Views.UI
 
         private void OnCubeDragged(PointerEventData ped)
         {
-            _transform.position = ped.pointerCurrentRaycast.worldPosition;
+            _transform.position = ped.position;
         }
     }
 }

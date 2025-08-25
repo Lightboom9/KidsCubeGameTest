@@ -31,7 +31,7 @@ namespace KCGT.Presenters.UI
 
         public void OnCubeDragEnded(PointerEventData ped)
         {
-            _lazyGameController.instance.drag.OnCubeDragEnded(ped);
+            _lazyGameController.instance.drag.OnCubeDragEnded(_cubeDescription, ped);
         }
     }
 }

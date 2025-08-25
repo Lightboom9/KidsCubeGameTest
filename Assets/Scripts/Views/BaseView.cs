@@ -11,12 +11,14 @@ namespace KCGT.Views
         void Detach();
     }
 
-    public abstract class BaseView<T> : MonoBehaviour, IView where T : BasePresenter
+    public abstract class BaseView<T> : MonoBehaviour, IDisposable, IView where T : BasePresenter
     {
         private List<IView> _boundViews;
         private List<IDisposable> _boundSubscriptions;
 
         protected T _presenter;
+
+        public bool isAttached => _presenter != null;
 
         protected virtual void OnAttached() {
         }
@@ -39,17 +41,24 @@ namespace KCGT.Views
 
         public void Attach(T presenter)
         {
+            if (isAttached)
+            {
+                Detach();
+            }
+
             _presenter = presenter;
-            _presenter.AttachView();
 
             OnAttached();
+
+            _presenter.AttachView();
         }
 
         public void Detach()
         {
+            _presenter.DetachView();
+
             OnDetached();
 
-            _presenter.DetachView();
             _presenter = null;
         }
 
@@ -67,6 +76,14 @@ namespace KCGT.Views
             _boundSubscriptions ??= new();
 
             _boundSubscriptions.Add(observable.Subscribe(action));
+        }
+
+        public void Dispose()
+        {
+            foreach (var subscription in _boundSubscriptions)
+            {
+                subscription.Dispose();
+            }
         }
     }
 }

@@ -15,6 +15,7 @@ namespace KCGT.Views.UI
             base.OnAttached();
 
             _cubeImage.sprite = _presenter.cubeSprite;
+            _cubeImage.color = new Color(_cubeImage.color.r, _cubeImage.color.g, _cubeImage.color.b, 1f);
         }
 
         public void OnBeginDrag(PointerEventData ped)

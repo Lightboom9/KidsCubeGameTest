@@ -1,3 +1,4 @@
+using KCGT.Core;
 using KCGT.Data;
 using KCGT.Data.ScriptableObjects;
 using KCGT.DependencyInjection;
@@ -14,15 +15,28 @@ namespace KCGT
         [SerializeField]
         private CubeDescriptionsScriptableObject _cubesSettings;
 
+        private DataStorage _dataStorage;
+
         private void Awake()
         {
             var gameData = Injector.Bind(new GameData());
             gameData.ReadLevelDescriptionsFromSO(_levelDescriptions);
             gameData.ReadCubeDescriptionsFromSO(_cubesSettings);
 
+            _dataStorage = Injector.Bind(new DataStorage());
+
+            Injector.Bind(new GameCore());
+
+            _dataStorage.LoadData();
+
             var gameController = Injector.Bind(new GameController());
             // Выбора уровней нет, так что просто хардкодом вызываем наш единственный уровень.
             gameController.levels.LoadLevel("level_1");
+        }
+
+        private void OnApplicationQuit()
+        {
+            _dataStorage.SaveData();
         }
     }
 }

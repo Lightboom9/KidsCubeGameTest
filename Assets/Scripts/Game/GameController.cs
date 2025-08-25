@@ -11,7 +11,7 @@
         public GameController()
         {
             levels = new LevelController();
-            drag = new CubeDragController();
+            drag = new CubeDragController(this);
         }
     }
 }

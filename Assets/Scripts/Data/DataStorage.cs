@@ -40,7 +40,7 @@ namespace KCGT.Data
 
         public async Task SaveData()
         {
-            await SaveDataInternal();
+            await Task.Run(SaveDataInternal);
 
             // На случай ошибок, чтобы не стереть имеющийся сейв.
             if (File.Exists(_savePath))
@@ -133,7 +133,7 @@ namespace KCGT.Data
                 case CubeTowerModel.TowerCubeInfo info:
                     binaryWriter.Write((int)TypeCode.TowerCubeInfo);
                     binaryWriter.Write((int)info.Cube);
-                    binaryWriter.Write(info.XOffset);
+                    binaryWriter.Write(info.XPercentageOffset);
 
                     return;
                 default:
@@ -176,7 +176,7 @@ namespace KCGT.Data
                 }
                 case TypeCode.TowerCubeInfo when obj is CubeTowerModel.TowerCubeInfo info:
                     info.Cube = (CubeType)binaryReader.ReadInt32();
-                    info.XOffset = binaryReader.ReadSingle();
+                    info.XPercentageOffset = binaryReader.ReadSingle();
                     break;
                 default:
                     Debug.LogError($"Error! Cannot read object of type {type}.");

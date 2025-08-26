@@ -42,6 +42,7 @@ namespace KCGT.Game
                 _currentTowerModel.towerOriginPosition = ped.position;
             }
 
+            // TODO check for ruleset
             // TODO check for cube position
             // TODO check for maximum tower height
 

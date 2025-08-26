@@ -1,3 +1,4 @@
+using DG.Tweening;
 using KCGT.Core;
 using KCGT.Data;
 using KCGT.Data.ScriptableObjects;
@@ -19,6 +20,8 @@ namespace KCGT
 
         private void Awake()
         {
+            DOTween.Init();
+
             var gameData = Injector.Bind(new GameData());
             gameData.ReadLevelDescriptionsFromSO(_levelDescriptions);
             gameData.ReadCubeDescriptionsFromSO(_cubesSettings);

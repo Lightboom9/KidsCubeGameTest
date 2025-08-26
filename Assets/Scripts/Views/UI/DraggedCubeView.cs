@@ -21,7 +21,7 @@ namespace KCGT.Views.UI
             base.OnAttached();
 
             Bind(_presenter.cubeSpriteChanged, OnCubeSpriteChanged);
-            Bind(_presenter.draggedStateChanged, OnCubeDraggedStateChanged);
+            Bind(_presenter.visibilityChanged, OnVisibilityChanged);
             Bind(_presenter.dragged, OnCubeDragged);
         }
 
@@ -30,7 +30,7 @@ namespace KCGT.Views.UI
             _cubeImage.sprite = sprite;
         }
 
-        private void OnCubeDraggedStateChanged(bool dragged)
+        private void OnVisibilityChanged(bool dragged)
         {
             _gameObject.SetActive(dragged);
         }

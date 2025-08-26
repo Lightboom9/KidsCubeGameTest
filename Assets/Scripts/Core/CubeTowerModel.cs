@@ -11,7 +11,7 @@ namespace KCGT.Core
         public class TowerCubeInfo
         {
             public CubeType Cube;
-            public float XOffset;
+            public float XPercentageOffset;
         }
 
         private readonly List<TowerCubeInfo> _cubes;
@@ -36,32 +36,33 @@ namespace KCGT.Core
             RegisterEntry("origin_positiion", _towerOriginPosition = new());
         }
 
-        public bool TryAddCube(CubeType cubeType)
+        public void TryAddCube(CubeType cubeType)
         {
-            // TODO check ruleset
-            // TODO also return reason for adding/not adding, as there can be several
-            // TODO also random offeset
+            var xPercentageOffset = 0f;
+            if (_cubes.Count > 0)
+            {
+                var lastOffset = _cubes[^1].XPercentageOffset;
+                xPercentageOffset = Random.Range(
+                    Mathf.Clamp(lastOffset - 0.5f, -0.5f, 0.5f),
+                    Mathf.Clamp(lastOffset + 0.5f, -0.5f, 0.5f));
+            }
 
-            var info = new TowerCubeInfo { Cube = cubeType, XOffset = 0 };
+            var info = new TowerCubeInfo { Cube = cubeType, XPercentageOffset = xPercentageOffset };
             _cubes.Add(info);
 
             cubeAdded.OnNext((_cubes.Count - 1, info));
-
-            return true;
         }
 
-        public bool TryRemoveCube(int position)
+        public void RemoveCube(int position)
         {
-            if (position >= _cubes.Count)
+            if (position >= _cubes.Count || position < 0)
             {
-                return false;
+                return;
             }
 
             cubeRemoved.OnNext(position);
 
             _cubes.RemoveAt(position);
-
-            return true;
         }
     }
 }

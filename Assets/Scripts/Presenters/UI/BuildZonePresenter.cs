@@ -4,7 +4,6 @@ using KCGT.Data;
 using KCGT.DependencyInjection;
 using KCGT.Game;
 using UniRx;
-using UnityEngine;
 
 namespace KCGT.Presenters.UI
 {
@@ -54,26 +53,32 @@ namespace KCGT.Presenters.UI
             _gameController.drag.OnBuildZonePointerExit();
         }
 
-        private void AddCubePresenter((int, CubeTowerModel.TowerCubeInfo) addedCubeInfo)
+        private TowerCubePresenter AddCubePresenter((int, CubeTowerModel.TowerCubeInfo) addedCubeInfo)
         {
             var presenter = new TowerCubePresenter();
             _towerCubePresenters.Add(presenter);
 
             cubePresenterAdded.OnNext(presenter);
-            
+
             var info = addedCubeInfo.Item2;
             presenter.visibilityChanged.OnNext(true);
             presenter.cubeSpriteChanged.OnNext(_gameData.cubeDescriptions[info.Cube].CubeSprite);
-            presenter.positionChanged.OnNext(
-                (_cubeTowerModel.towerOriginPosition + new Vector3(info.XOffset, 0, 0),
-                    addedCubeInfo.Item1));
+            presenter.positionChanged.OnNext((
+                _cubeTowerModel.towerOriginPosition,
+                info.XPercentageOffset,
+                addedCubeInfo.Item1));
+
+            return presenter;
         }
 
         private void OnCubeAdded((int, CubeTowerModel.TowerCubeInfo) addedCubeInfo)
         {
-            AddCubePresenter(addedCubeInfo);
+            var presenter = AddCubePresenter(addedCubeInfo);
 
-            // TODO animation
+            if (_cubeTowerModel.currentCubes.Count > 1)
+            {
+                presenter.playAnimation.OnNext(_gameController.drag.lastDragEndPosition);
+            }
         }
 
         private void OnCubeRemoved(int index)

@@ -1,5 +1,6 @@
 ﻿using KCGT.Data.Descriptions;
 using KCGT.Presenters.UI;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
 namespace KCGT.Game
@@ -17,6 +18,8 @@ namespace KCGT.Game
 
         public DraggedCubePresenter draggedCubePresenter { get; } = new();
 
+        public Vector2 lastDragEndPosition { get; private set; }
+
         public CubeDragController(GameController gameController)
         {
             _gameController = gameController;
@@ -27,7 +30,7 @@ namespace KCGT.Game
             _isDragging = true;
 
             draggedCubePresenter.cubeSpriteChanged.OnNext(cubeDescription.CubeSprite);
-            draggedCubePresenter.draggedStateChanged.OnNext(true);
+            draggedCubePresenter.visibilityChanged.OnNext(true);
             draggedCubePresenter.dragged.OnNext(ped);
         }
 
@@ -48,12 +51,14 @@ namespace KCGT.Game
                 return;
             }
 
+            lastDragEndPosition = ped.position;
+
             if (_isPointerInBuildZone)
             {
                 _gameController.levels.OnCubeDraggedToBuildZone(cubeDescription, ped);
             }
 
-            draggedCubePresenter.draggedStateChanged.OnNext(false);
+            draggedCubePresenter.visibilityChanged.OnNext(false);
 
             _isDragging = false;
         }

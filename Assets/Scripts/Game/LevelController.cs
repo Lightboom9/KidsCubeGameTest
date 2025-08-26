@@ -1,4 +1,5 @@
 ﻿using KCGT.Core;
+using KCGT.Core.Rulesets;
 using KCGT.Data;
 using KCGT.Data.Descriptions;
 using KCGT.DependencyInjection;
@@ -28,6 +29,7 @@ namespace KCGT.Game
 
         private CubeTowerModel _currentTowerModel;
         private LevelDescription _currentLevelDescription;
+        private Ruleset _currentLevelRuleset;
 
         public MainLevelUIPresenter mainLevelUIPresenter { get; private set; }
 
@@ -41,6 +43,10 @@ namespace KCGT.Game
 
             _currentTowerModel = _gameCore.cubeTowerModelOnLevel[levelName];
 
+            _currentLevelRuleset = _gameCore.rulesetFactory.CreateRuleset(
+                _currentLevelDescription.Ruleset,
+                _currentTowerModel);
+
             mainLevelUIPresenter = new(_currentLevelDescription);
             buildZonePresenter = new(_currentTowerModel);
             actionCubesPresenter = new();
@@ -48,6 +54,8 @@ namespace KCGT.Game
 
         public void OnCubeDraggedToBuildZone(CubeDescription cubeDescription, PointerEventData ped)
         {
+            // TODO show text hint based on result
+
             var result = CanAddCube(cubeDescription.Cube, ped.position);
             if (result is not CubeAdditionResult.OK)
             {
@@ -70,7 +78,10 @@ namespace KCGT.Game
 
         private CubeAdditionResult CanAddCube(CubeType cubeType, Vector2 position)
         {
-            // TODO check for ruleset
+            if (!_currentLevelRuleset.CanAddCube(cubeType))
+            {
+                return CubeAdditionResult.Error_RulesetViolation;
+            }
 
             if (_currentTowerModel.currentCubes.Count > 0)
             {

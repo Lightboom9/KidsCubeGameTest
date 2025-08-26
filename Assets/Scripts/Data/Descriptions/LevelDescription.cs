@@ -10,6 +10,7 @@ namespace KCGT.Data.Descriptions
     public class LevelDescription
     {
         public string Name;
+        public string Ruleset = "free";
         public CubeType[] AvailableCubes;
     }
 }

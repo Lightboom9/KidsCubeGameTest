@@ -5,7 +5,7 @@ using KCGT.DependencyInjection;
 namespace KCGT.Core
 {
     /// <summary>
-    /// Точка доступа к моделям игры. Сейчас только для кубиков в башне, в дальнейшем
+    /// Точка доступа к моделям и фабрикам игры. Сейчас только для кубиков в башне, в дальнейшем
     /// могли бы быть и другие данные, вроде очков, заданий, достижений и прочего.
     /// Некоторые данные в моделях могут сериализоваться для сохранения.
     ///
@@ -20,6 +20,8 @@ namespace KCGT.Core
 
         // Например, в идеале, это была бы отдельная модель-коллекция.
         public Dictionary<string, CubeTowerModel> cubeTowerModelOnLevel { get; } = new();
+
+        public RulesetFactory rulesetFactory { get; } = new();
 
         public GameCore()
         {

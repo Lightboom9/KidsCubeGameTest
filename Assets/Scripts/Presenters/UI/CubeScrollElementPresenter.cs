@@ -21,7 +21,10 @@ namespace KCGT.Presenters.UI
 
         public void OnCubeDragStarted(PointerEventData ped)
         {
-            _lazyGameController.instance.drag.OnCubeDragStart(_cubeDescription, ped);
+            _lazyGameController.instance.drag.OnCubeDragStart(
+                CubeDragController.DraggedCubeDestination.BuildZone,
+                _cubeDescription,
+                ped);
         }
 
         public void OnCubeDragged(PointerEventData ped)

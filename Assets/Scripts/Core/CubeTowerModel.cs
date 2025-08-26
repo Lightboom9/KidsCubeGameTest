@@ -36,7 +36,7 @@ namespace KCGT.Core
             RegisterEntry("origin_positiion", _towerOriginPosition = new());
         }
 
-        public void TryAddCube(CubeType cubeType)
+        public void AddCube(CubeType cubeType)
         {
             var xPercentageOffset = 0f;
             if (_cubes.Count > 0)

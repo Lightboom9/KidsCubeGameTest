@@ -13,8 +13,8 @@ namespace KCGT.Views
 
     public abstract class BaseView<T> : MonoBehaviour, IDisposable, IView where T : BasePresenter
     {
-        private List<IView> _boundViews;
-        private List<IDisposable> _boundSubscriptions;
+        private List<IView> _boundViews = new();
+        private List<IDisposable> _boundSubscriptions = new();
 
         protected T _presenter;
 
@@ -64,8 +64,6 @@ namespace KCGT.Views
 
         protected void Bind<TPresenter>(BaseView<TPresenter> view, TPresenter presenter) where TPresenter : BasePresenter
         {
-            _boundViews ??= new();
-
             view.Attach(presenter);
 
             _boundViews.Add(view);
@@ -73,8 +71,6 @@ namespace KCGT.Views
 
         protected void Bind<TBind>(IObservable<TBind> observable, Action<TBind> action)
         {
-            _boundSubscriptions ??= new();
-
             _boundSubscriptions.Add(observable.Subscribe(action));
         }
 

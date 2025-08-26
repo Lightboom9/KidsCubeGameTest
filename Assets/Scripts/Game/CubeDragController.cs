@@ -10,24 +10,41 @@ namespace KCGT.Game
     /// </summary>
     public class CubeDragController
     {
+        public enum DraggedCubeDestination
+        {
+            BuildZone, Hole
+        }
+
         private readonly GameController _gameController;
 
         private bool _isDragging;
+        private DraggedCubeDestination _currentDestination;
 
         private bool _isPointerInBuildZone;
+        private bool _isPointerInHoleZone;
 
         public DraggedCubePresenter draggedCubePresenter { get; } = new();
+
+        public CubeHolePresenter cubeHolePresenter { get; }
 
         public Vector2 lastDragEndPosition { get; private set; }
 
         public CubeDragController(GameController gameController)
         {
             _gameController = gameController;
+
+            cubeHolePresenter = new(_gameController);
         }
 
-        public void OnCubeDragStart(CubeDescription cubeDescription, PointerEventData ped)
+        public void OnCubeDragStart(DraggedCubeDestination destination, CubeDescription cubeDescription, PointerEventData ped)
         {
+            if (_isDragging)
+            {
+                return;
+            }
+
             _isDragging = true;
+            _currentDestination = destination;
 
             draggedCubePresenter.cubeSpriteChanged.OnNext(cubeDescription.CubeSprite);
             draggedCubePresenter.visibilityChanged.OnNext(true);
@@ -53,18 +70,47 @@ namespace KCGT.Game
 
             lastDragEndPosition = ped.position;
 
-            if (_isPointerInBuildZone)
+            switch (_currentDestination)
             {
-                _gameController.levels.OnCubeDraggedToBuildZone(cubeDescription, ped);
-            }
-            else
-            {
-                // TODO check for not being dragged into the hole
-                // TODO also display message with a hint where to drag
+                case DraggedCubeDestination.BuildZone:
+                    if (_isPointerInBuildZone)
+                    {
+                        _gameController.levels.OnCubeDraggedToBuildZone(cubeDescription, ped);
+                    }
+                    else
+                    {
+                        if (_isPointerInHoleZone)
+                        {
+                            _gameController.levels.actionCubesPresenter.playHoleAnimation.OnNext((
+                                cubeDescription.CubeSprite,
+                                ped.position));
+                        }
+                        else
+                        {
+                            _gameController.levels.actionCubesPresenter.playBuildMissAnimation.OnNext((
+                                cubeDescription.CubeSprite,
+                                ped.position));
+                        }
 
-                _gameController.levels.actionCubesPresenter.playBuildMissAnimation.OnNext((
-                    cubeDescription.CubeSprite,
-                    ped.position));
+                        // TODO hint message
+                    }
+
+                    break;
+                case DraggedCubeDestination.Hole:
+                    if (_isPointerInHoleZone)
+                    {
+                        _gameController.levels.OnCubeDraggedToHole();
+
+                        _gameController.levels.actionCubesPresenter.playHoleAnimation.OnNext((
+                            cubeDescription.CubeSprite,
+                            ped.position));
+                    }
+                    else
+                    {
+                        // TODO hint message
+                    }
+
+                    break;
             }
 
             draggedCubePresenter.visibilityChanged.OnNext(false);
@@ -80,6 +126,16 @@ namespace KCGT.Game
         public void OnBuildZonePointerExit()
         {
             _isPointerInBuildZone = false;
+        }
+        
+        public void OnHoleZonePointerEnter()
+        {
+            _isPointerInHoleZone = true;
+        }
+
+        public void OnHoleZonePointerExit()
+        {
+            _isPointerInHoleZone = false;
         }
     }
 }

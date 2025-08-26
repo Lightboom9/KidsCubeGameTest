@@ -21,6 +21,11 @@ namespace KCGT.Views.UI
 
             Bind(_presenter.cubePresenterAdded, OnCubePresenterAdded);
             Bind(_presenter.cubePresenterRemoved, OnCubePresenterRemoved);
+
+            foreach (var presenter in _presenter.towerCubePresenters)
+            {
+                OnCubePresenterAdded(presenter);
+            }
         }
 
         private void OnCubePresenterAdded(TowerCubePresenter presenter)

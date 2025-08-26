@@ -1,11 +1,12 @@
 ﻿using DG.Tweening;
 using KCGT.Presenters.UI;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace KCGT.Views.UI
 {
-    public class TowerCubeView : BaseView<TowerCubePresenter>
+    public class TowerCubeView : BaseView<TowerCubePresenter>, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField]
         private GameObject _gameObject;
@@ -23,35 +24,57 @@ namespace KCGT.Views.UI
         {
             base.OnAttached();
 
-            Bind(_presenter.visibilityChanged, OnVisibilityChanged);
-            Bind(_presenter.cubeSpriteChanged, OnCubeSpriteChanged);
-            Bind(_presenter.positionChanged, OnPositionChanged);
-            Bind(_presenter.playAnimation, OnPlayAnimation);
+            Bind(_presenter.changed, _ => OnChanged());
+            Bind(_presenter.playCreateAnimation, OnPlayCreateAnimation);
+            Bind(_presenter.playSlideDownAnimation, _ => OnPlaySlideDownAnimation());
+
+            OnChanged();
+            _cubeImage.color = new(_cubeImage.color.r, _cubeImage.color.g, _cubeImage.color.b, 1f);
         }
 
-        private void OnVisibilityChanged(bool visibility)
+        private void OnChanged()
         {
-            _gameObject.SetActive(visibility);
-        }
-
-        private void OnCubeSpriteChanged(Sprite sprite)
-        {
-            _cubeImage.sprite = sprite;
-        }
-
-        private void OnPositionChanged((Vector3, float, int) positionInfo)
-        {
-            _rectTransform.position = positionInfo.Item1 + new Vector3(
-                _rectTransform.rect.width * positionInfo.Item2,
-                _rectTransform.rect.height * positionInfo.Item3,
+            _gameObject.SetActive(_presenter.isVisible);
+            _cubeImage.sprite = _presenter.cubeSprite;
+            _rectTransform.position = _presenter.basePosition + new Vector3(
+                _rectTransform.rect.width * _presenter.xPercentageOffset,
+                _rectTransform.rect.height * _presenter.ySidesOffset,
                 0);
         }
 
-        private void OnPlayAnimation(Vector3 initialPosition)
+        private void OnPlayCreateAnimation(Vector3 initialPosition)
         {
             var endPosition = _cubeImageTransform.position;
             _cubeImageTransform.position = initialPosition;
             _cubeImageTransform.DOJump(endPosition, _cubeImageTransform.rect.height * 0.75f, 1, 0.5f);
+        }
+
+        private void OnPlaySlideDownAnimation()
+        {
+            _cubeImageTransform.DOKill(true);
+
+            var endPosition = _cubeImageTransform.position;
+            _cubeImageTransform.position = endPosition + new Vector3(0, _rectTransform.rect.height, 0);
+            _cubeImageTransform.DOMove(endPosition, 0.5f);
+        }
+
+        public void OnBeginDrag(PointerEventData ped)
+        {
+            _presenter.OnCubeDragStarted(ped);
+
+            _cubeImage.color = new(_cubeImage.color.r, _cubeImage.color.g, _cubeImage.color.b, 0.4f);
+        }
+
+        public void OnDrag(PointerEventData ped)
+        {
+            _presenter.OnCubeDragged(ped);
+        }
+
+        public void OnEndDrag(PointerEventData ped)
+        {
+            _presenter.OnCubeDragEnded(ped);
+
+            _cubeImage.color = new(_cubeImage.color.r, _cubeImage.color.g, _cubeImage.color.b, 1f);
         }
     }
 }

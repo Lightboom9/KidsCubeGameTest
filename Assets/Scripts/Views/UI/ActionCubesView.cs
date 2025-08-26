@@ -41,17 +41,25 @@ namespace KCGT.Views.UI
             base.OnAttached();
 
             Bind(_presenter.playBuildMissAnimation, OnPlayBuildMissAnimation);
+            Bind(_presenter.playHoleAnimation, OnPlayHoleAnimation);
         }
 
         private void OnPlayBuildMissAnimation((Sprite cubeSprite, Vector3 position) tuple)
         {
-            var info = GetNextActionCubeInfo();
+            var info = GetNextActionCubeInfo(tuple.cubeSprite, tuple.position);
 
-            ResetCube(info, tuple.cubeSprite, tuple.position);
-
+            info.Transform.SetParent(_buildZoneTransform);
             info.Transform.DOScale(Vector3.zero, 0.5f);
             info.Transform.DORotate(new Vector3(0, 0, -180), 0.5f);
             DOTween.To(() => info.Image.color, x => info.Image.color = x, _transparentColor, 0.5f);
+        }
+
+        private void OnPlayHoleAnimation((Sprite cubeSprite, Vector3 position) tuple)
+        {
+            var info = GetNextActionCubeInfo(tuple.cubeSprite, tuple.position);
+
+            info.Transform.SetParent(_destroyHoleTransform);
+            info.Transform.DOMove(tuple.position - new Vector3(0, 600f, 0), 0.8f);
         }
 
         private void ResetCube(ActionCubeInfo info, Sprite cubeSprite, Vector3 position)
@@ -66,7 +74,7 @@ namespace KCGT.Views.UI
             info.Image.color = _baseColor;
         }
 
-        private ActionCubeInfo GetNextActionCubeInfo()
+        private ActionCubeInfo GetNextActionCubeInfo(Sprite cubeSprite, Vector3 position)
         {
             var info = _actionCubeInfos[_nextActionCubeIndex];
 
@@ -75,6 +83,8 @@ namespace KCGT.Views.UI
             {
                 _nextActionCubeIndex = 0;
             }
+
+            ResetCube(info, cubeSprite, position);
 
             return info;
         }

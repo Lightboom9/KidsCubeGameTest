@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 702450744040202469}
   - component: {fileID: 1257254622552482994}
   - component: {fileID: 8234636957896361987}
+  - component: {fileID: 7176881711620432784}
   m_Layer: 5
   m_Name: Tower cube
   m_TagString: Untagged
@@ -62,6 +63,36 @@ MonoBehaviour:
   _rectTransform: {fileID: 702450744040202469}
   _cubeImageTransform: {fileID: 4846361765699917383}
   _cubeImage: {fileID: 403381396988041172}
+--- !u!114 &7176881711620432784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101320771884087957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 22293944fc9ff4f4fad6e600d974d21a, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &7886626567079645408
 GameObject:
   m_ObjectHideFlags: 0

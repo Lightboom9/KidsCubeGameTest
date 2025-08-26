@@ -18,7 +18,7 @@ namespace KCGT.Presenters.UI
 
         private CubeTowerModel _cubeTowerModel;
 
-        private List<TowerCubePresenter> _towerCubePresenters = new();
+        public List<TowerCubePresenter> towerCubePresenters { get; } = new();
 
         public Subject<TowerCubePresenter> cubePresenterAdded { get; } = new();
         public Subject<TowerCubePresenter> cubePresenterRemoved { get; } = new();
@@ -29,14 +29,7 @@ namespace KCGT.Presenters.UI
 
             Bind(cubeTowerModel.cubeAdded, OnCubeAdded);
             Bind(cubeTowerModel.cubeRemoved, OnCubeRemoved);
-        }
 
-        protected override void OnAttached()
-        {
-            base.OnAttached();
-
-            // Не лучшее решение, костыльное. Обсуловлено оно тем что, в идеале, была бы коллекция кубов
-            // в CubeTowerModel. Но коллекций и нодов тут нет.
             for (var i = 0; i < _cubeTowerModel.currentCubes.Count; i++)
             {
                 AddCubePresenter((i, _cubeTowerModel.currentCubes[i]));
@@ -55,18 +48,22 @@ namespace KCGT.Presenters.UI
 
         private TowerCubePresenter AddCubePresenter((int, CubeTowerModel.TowerCubeInfo) addedCubeInfo)
         {
-            var presenter = new TowerCubePresenter();
-            _towerCubePresenters.Add(presenter);
+            var info = addedCubeInfo.Item2;
+            var presenter = new TowerCubePresenter(_gameData.cubeDescriptions[info.Cube])
+            {
+                isVisible = true,
+                cubeSprite = _gameData.cubeDescriptions[info.Cube].CubeSprite,
+                basePosition = _cubeTowerModel.towerOriginPosition,
+                xPercentageOffset = info.XPercentageOffset,
+                ySidesOffset = addedCubeInfo.Item1
+            };
+            towerCubePresenters.Add(presenter);
 
             cubePresenterAdded.OnNext(presenter);
 
-            var info = addedCubeInfo.Item2;
-            presenter.visibilityChanged.OnNext(true);
-            presenter.cubeSpriteChanged.OnNext(_gameData.cubeDescriptions[info.Cube].CubeSprite);
-            presenter.positionChanged.OnNext((
-                _cubeTowerModel.towerOriginPosition,
-                info.XPercentageOffset,
-                addedCubeInfo.Item1));
+            // Приходится выкручиваться т.к. этот презентер сам по себе ничего не представляет...
+            Bind(presenter.dragFinished,
+                _ => _gameController.levels.nextRemovedCubeIndex = towerCubePresenters.IndexOf(presenter));
 
             return presenter;
         }
@@ -77,15 +74,27 @@ namespace KCGT.Presenters.UI
 
             if (_cubeTowerModel.currentCubes.Count > 1)
             {
-                presenter.playAnimation.OnNext(_gameController.drag.lastDragEndPosition);
+                presenter.playCreateAnimation.OnNext(_gameController.drag.lastDragEndPosition);
             }
         }
 
         private void OnCubeRemoved(int index)
         {
-            cubePresenterRemoved.OnNext(_towerCubePresenters[index]);
+            var removedPresenter = towerCubePresenters[index];
+            removedPresenter.isVisible = false;
+            removedPresenter.changed.OnNext(Unit.Default);
 
-            _towerCubePresenters.RemoveAt(index);
+            cubePresenterRemoved.OnNext(removedPresenter);
+
+            towerCubePresenters.RemoveAt(index);
+
+            for (int i = index; i < towerCubePresenters.Count; i++)
+            {
+                var presenter = towerCubePresenters[i];
+                presenter.ySidesOffset--;
+                presenter.changed.OnNext(Unit.Default);
+                presenter.playSlideDownAnimation.OnNext(Unit.Default);
+            }
         }
     }
 }

@@ -37,6 +37,8 @@ namespace KCGT.Game
 
         public ActionCubesPresenter actionCubesPresenter { get; private set; }
 
+        public int nextRemovedCubeIndex { get; set; } = -1;
+
         public void LoadLevel(string levelName)
         {
             _currentLevelDescription = _gameData.levelDescriptions[levelName];
@@ -69,10 +71,24 @@ namespace KCGT.Game
                 _currentTowerModel.towerOriginPosition = ped.position;
             }
 
-            _currentTowerModel.TryAddCube(cubeDescription.Cube);
+            _currentTowerModel.AddCube(cubeDescription.Cube);
 
             // В идеале ручное сохранение данных, т.к. OnApplicationQuit на андроиде
             // может срабатывать не всегда.
+            _dataStorage.SaveData();
+        }
+
+        public void OnCubeDraggedToHole()
+        {
+            if (nextRemovedCubeIndex < 0)
+            {
+                return;
+            }
+
+            _currentTowerModel.RemoveCube(nextRemovedCubeIndex);
+
+            nextRemovedCubeIndex = -1;
+
             _dataStorage.SaveData();
         }
 
@@ -85,8 +101,8 @@ namespace KCGT.Game
 
             if (_currentTowerModel.currentCubes.Count > 0)
             {
-                var minX = _currentTowerModel.towerOriginPosition.x - CubeSideHeight * 1.5f;
-                var maxX = _currentTowerModel.towerOriginPosition.x + CubeSideHeight * 1.5f;
+                var minX = _currentTowerModel.towerOriginPosition.x - CubeSideHeight * 2.25f;
+                var maxX = _currentTowerModel.towerOriginPosition.x + CubeSideHeight * 2.25f;
                 var minY = _currentTowerModel.towerOriginPosition.y +
                            (_currentTowerModel.currentCubes.Count - 1) * CubeSideHeight + CubeSideHeight * 0.5f;
 

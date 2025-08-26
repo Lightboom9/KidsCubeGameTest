@@ -1,0 +1,82 @@
+﻿using System;
+using DG.Tweening;
+using KCGT.Presenters.UI;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace KCGT.Views.UI
+{
+    /// <summary>
+    /// Отвечает за различные дополнительные анимации кубов, вроде исчезания при промахе по башне,
+    /// или выкидывания в дыру. Класс отвечает за несколько кубов, чтобы было возможно несколько
+    /// одновременных анимаций.
+    /// </summary>
+    public class ActionCubesView : BaseView<ActionCubesPresenter>
+    {
+        [Serializable]
+        private class ActionCubeInfo
+        {
+            public GameObject GameObject;
+            public RectTransform Transform;
+            public Image Image;
+        }
+
+        private readonly Color32 _baseColor = new Color32(255, 255, 255, 255);
+        private readonly Color32 _transparentColor = new Color32(255, 255, 255, 0);
+
+        [SerializeField]
+        private ActionCubeInfo[] _actionCubeInfos;
+
+        [Space]
+        [SerializeField]
+        private Transform _buildZoneTransform;
+
+        [SerializeField]
+        private Transform _destroyHoleTransform;
+
+        private int _nextActionCubeIndex;
+
+        protected override void OnAttached()
+        {
+            base.OnAttached();
+
+            Bind(_presenter.playBuildMissAnimation, OnPlayBuildMissAnimation);
+        }
+
+        private void OnPlayBuildMissAnimation((Sprite cubeSprite, Vector3 position) tuple)
+        {
+            var info = GetNextActionCubeInfo();
+
+            ResetCube(info, tuple.cubeSprite, tuple.position);
+
+            info.Transform.DOScale(Vector3.zero, 0.5f);
+            info.Transform.DORotate(new Vector3(0, 0, -180), 0.5f);
+            DOTween.To(() => info.Image.color, x => info.Image.color = x, _transparentColor, 0.5f);
+        }
+
+        private void ResetCube(ActionCubeInfo info, Sprite cubeSprite, Vector3 position)
+        {
+            info.Transform.DOKill();
+            info.Image.DOKill();
+
+            info.Transform.position = position;
+            info.Transform.localScale = Vector3.one;
+            info.Transform.rotation = Quaternion.identity;
+            info.Image.sprite = cubeSprite;
+            info.Image.color = _baseColor;
+        }
+
+        private ActionCubeInfo GetNextActionCubeInfo()
+        {
+            var info = _actionCubeInfos[_nextActionCubeIndex];
+
+            _nextActionCubeIndex++;
+            if (_nextActionCubeIndex >= _actionCubeInfos.Length)
+            {
+                _nextActionCubeIndex = 0;
+            }
+
+            return info;
+        }
+    }
+}

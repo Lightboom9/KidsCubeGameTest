@@ -57,6 +57,15 @@ namespace KCGT.Game
             {
                 _gameController.levels.OnCubeDraggedToBuildZone(cubeDescription, ped);
             }
+            else
+            {
+                // TODO check for not being dragged into the hole
+                // TODO also display message with a hint where to drag
+
+                _gameController.levels.actionCubesPresenter.playBuildMissAnimation.OnNext((
+                    cubeDescription.CubeSprite,
+                    ped.position));
+            }
 
             draggedCubePresenter.visibilityChanged.OnNext(false);
 

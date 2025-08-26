@@ -17,6 +17,9 @@ namespace KCGT
 
         [SerializeField]
         private BuildZoneView _buildZoneView;
+        
+        [SerializeField]
+        private ActionCubesView _actionCubesView;
 
         private void Start()
         {
@@ -27,6 +30,7 @@ namespace KCGT
 
             _mainLevelUIView.Attach(_gameController.levels.mainLevelUIPresenter);
             _buildZoneView.Attach(_gameController.levels.buildZonePresenter);
+            _actionCubesView.Attach(_gameController.levels.actionCubesPresenter);
         }
     }
 }

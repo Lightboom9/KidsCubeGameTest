@@ -7,11 +7,13 @@
     {
         public LevelController levels { get; }
         public CubeDragController drag { get; }
+        public HintController hints { get; }
 
         public GameController()
         {
-            levels = new LevelController();
-            drag = new CubeDragController(this);
+            levels = new(this);
+            drag = new(this);
+            hints = new();
         }
     }
 }

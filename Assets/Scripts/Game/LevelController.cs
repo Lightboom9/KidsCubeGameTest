@@ -23,6 +23,8 @@ namespace KCGT.Game
 
         public const float CubeSideHeight = 178f;
 
+        private readonly GameController _gameController;
+
         private readonly GameData _gameData = Injector.Inject<GameData>();
         private readonly GameCore _gameCore = Injector.Inject<GameCore>();
         private readonly DataStorage _dataStorage = Injector.Inject<DataStorage>();
@@ -38,6 +40,11 @@ namespace KCGT.Game
         public ActionCubesPresenter actionCubesPresenter { get; private set; }
 
         public int nextRemovedCubeIndex { get; set; } = -1;
+
+        public LevelController(GameController gameController)
+        {
+            _gameController = gameController;
+        }
 
         public void LoadLevel(string levelName)
         {
@@ -56,11 +63,22 @@ namespace KCGT.Game
 
         public void OnCubeDraggedToBuildZone(CubeDescription cubeDescription, PointerEventData ped)
         {
-            // TODO show text hint based on result
-
             var result = CanAddCube(cubeDescription.Cube, ped.position);
             if (result is not CubeAdditionResult.OK)
             {
+                switch (result)
+                {
+                    case CubeAdditionResult.Error_Miss:
+                        _gameController.hints.ShowHintTerm("hint.build_zone_miss.text");
+                        break;
+                    case CubeAdditionResult.Error_RulesetViolation:
+                        _gameController.hints.ShowHintTerm("hint.ruleset_violation.text");
+                        break;
+                    case CubeAdditionResult.Error_MaxHeightReached:
+                        _gameController.hints.ShowHintTerm("hint.max_height_reached.text");
+                        break;
+                }
+
                 actionCubesPresenter.playBuildMissAnimation.OnNext((cubeDescription.CubeSprite, ped.position));
 
                 return;
@@ -72,6 +90,8 @@ namespace KCGT.Game
             }
 
             _currentTowerModel.AddCube(cubeDescription.Cube);
+
+            _gameController.hints.ShowHintTerm("success.cube_added.text");
 
             // В идеале ручное сохранение данных, т.к. OnApplicationQuit на андроиде
             // может срабатывать не всегда.
@@ -88,6 +108,8 @@ namespace KCGT.Game
             _currentTowerModel.RemoveCube(nextRemovedCubeIndex);
 
             nextRemovedCubeIndex = -1;
+
+            _gameController.hints.ShowHintTerm("success.cube_removed.text");
 
             _dataStorage.SaveData();
         }

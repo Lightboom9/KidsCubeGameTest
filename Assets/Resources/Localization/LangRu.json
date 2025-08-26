@@ -1,0 +1,9 @@
+{
+    "hint.build_zone_miss.text": "Перетащите кубик в позицию над башней",
+    "hint.build_hole_miss.text": "Перетащите кубик на левую часть экрана",
+    "hint.ruleset_violation.text": "Следуйте правилам!",
+    "hint.max_height_reached.text": "Достигнута максимальная высота башни",
+    "hint.hole_miss.text": "Перетащите кубик в дыру",
+    "success.cube_added.text": "Поздравляем: добавлен кубик",
+    "success.cube_removed.text": "Поздравляем: удален кубик"
+}

@@ -24,6 +24,9 @@ namespace KCGT
         [SerializeField]
         private CubeHoleView _cubeHoleView;
 
+        [SerializeField]
+        private HintTextView _hintView;
+
         private void Start()
         {
             // В реальной игре можно бы было сделать инжект в конструкторе как обычно, т.к. сцена для уровней
@@ -35,6 +38,7 @@ namespace KCGT
             _buildZoneView.Attach(_gameController.levels.buildZonePresenter);
             _actionCubesView.Attach(_gameController.levels.actionCubesPresenter);
             _cubeHoleView.Attach(_gameController.drag.cubeHolePresenter);
+            _hintView.Attach(_gameController.hints.hintTextPresenter);
         }
     }
 }

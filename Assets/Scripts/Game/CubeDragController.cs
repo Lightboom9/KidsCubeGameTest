@@ -92,7 +92,7 @@ namespace KCGT.Game
                                 ped.position));
                         }
 
-                        // TODO hint message
+                        _gameController.hints.ShowHintTerm("hint.build_hole_miss.text");
                     }
 
                     break;
@@ -107,7 +107,7 @@ namespace KCGT.Game
                     }
                     else
                     {
-                        // TODO hint message
+                        _gameController.hints.ShowHintTerm("hint.hole_miss.text");
                     }
 
                     break;

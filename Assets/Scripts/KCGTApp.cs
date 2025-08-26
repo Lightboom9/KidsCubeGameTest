@@ -26,6 +26,8 @@ namespace KCGT
             gameData.ReadLevelDescriptionsFromSO(_levelDescriptions);
             gameData.ReadCubeDescriptionsFromSO(_cubesSettings);
 
+            Injector.Bind(new Localization());
+
             _dataStorage = Injector.Bind(new DataStorage());
 
             Injector.Bind(new GameCore());

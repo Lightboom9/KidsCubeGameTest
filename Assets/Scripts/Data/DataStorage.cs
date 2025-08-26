@@ -38,7 +38,7 @@ namespace KCGT.Data
             _tmpPath = $"{_savePath}.tmp";
         }
 
-        public async Task SaveData()
+        public async void SaveData()
         {
             await Task.Run(SaveDataInternal);
 

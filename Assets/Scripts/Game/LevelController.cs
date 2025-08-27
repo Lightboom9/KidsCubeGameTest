@@ -3,6 +3,7 @@ using KCGT.Core.Rulesets;
 using KCGT.Data;
 using KCGT.Data.Descriptions;
 using KCGT.DependencyInjection;
+using KCGT.Other;
 using KCGT.Presenters.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -118,12 +119,13 @@ namespace KCGT.Game
 
             if (currentTowerModel.currentCubes.Count > 0)
             {
-                var minX = currentTowerModel.towerOriginPosition.x - CubeSideHeight * 2.25f;
-                var maxX = currentTowerModel.towerOriginPosition.x + CubeSideHeight * 2.25f;
+                var minX = currentTowerModel.towerOriginPosition.x - CubeSideHeight * 2.25f * ScalingUtil.xScaling;
+                var maxX = currentTowerModel.towerOriginPosition.x + CubeSideHeight * 2.25f * ScalingUtil.xScaling;
                 var minY = currentTowerModel.towerOriginPosition.y +
-                           (currentTowerModel.currentCubes.Count - 1) * CubeSideHeight + CubeSideHeight * 0.5f;
+                           ((currentTowerModel.currentCubes.Count - 1) * CubeSideHeight + CubeSideHeight * 0.5f) *
+                           ScalingUtil.yScaling;
 
-                if (minY + CubeSideHeight * 0.5f > Screen.height)
+                if (minY + CubeSideHeight * 0.5f * ScalingUtil.yScaling > Screen.height)
                 {
                     return CubeAdditionResult.Error_MaxHeightReached;
                 }

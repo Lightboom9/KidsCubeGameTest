@@ -4,6 +4,7 @@ using KCGT.Data;
 using KCGT.Data.ScriptableObjects;
 using KCGT.DependencyInjection;
 using KCGT.Game;
+using KCGT.Other;
 using UnityEngine;
 
 namespace KCGT
@@ -16,10 +17,15 @@ namespace KCGT
         [SerializeField]
         private CubeDescriptionsScriptableObject _cubesSettings;
 
+        [SerializeField]
+        private RectTransform _canvasRectTransform;
+
         private DataStorage _dataStorage;
 
         private void Awake()
         {
+            ScalingUtil.canvasRectTransform = _canvasRectTransform;
+
             DOTween.Init();
 
             var gameData = Injector.Bind(new GameData());

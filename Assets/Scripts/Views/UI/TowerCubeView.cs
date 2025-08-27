@@ -1,4 +1,5 @@
 ﻿using DG.Tweening;
+using KCGT.Other;
 using KCGT.Presenters.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -36,9 +37,10 @@ namespace KCGT.Views.UI
         {
             _gameObject.SetActive(_presenter.isVisible);
             _cubeImage.sprite = _presenter.cubeSprite;
+            
             _rectTransform.position = _presenter.basePosition + new Vector3(
-                _rectTransform.rect.width * _presenter.xPercentageOffset,
-                _rectTransform.rect.height * _presenter.ySidesOffset,
+                _rectTransform.rect.width * _presenter.xPercentageOffset * ScalingUtil.xScaling,
+                _rectTransform.rect.height * _presenter.ySidesOffset * ScalingUtil.yScaling,
                 0);
         }
 
@@ -46,7 +48,11 @@ namespace KCGT.Views.UI
         {
             var endPosition = _cubeImageTransform.position;
             _cubeImageTransform.position = initialPosition;
-            _cubeImageTransform.DOJump(endPosition, _cubeImageTransform.rect.height * 0.75f, 1, 0.5f);
+            _cubeImageTransform.DOJump(
+                endPosition,
+                _cubeImageTransform.rect.height * 0.75f * ScalingUtil.yScaling,
+                1,
+                0.5f);
         }
 
         private void OnPlaySlideDownAnimation()
@@ -54,7 +60,10 @@ namespace KCGT.Views.UI
             _cubeImageTransform.DOKill(true);
 
             var endPosition = _cubeImageTransform.position;
-            _cubeImageTransform.position = endPosition + new Vector3(0, _rectTransform.rect.height, 0);
+            _cubeImageTransform.position = endPosition + new Vector3(
+                0,
+                _rectTransform.rect.height * ScalingUtil.yScaling,
+                0);
             _cubeImageTransform.DOMove(endPosition, 0.5f);
         }
 

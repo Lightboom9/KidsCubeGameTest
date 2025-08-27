@@ -1,5 +1,6 @@
 ﻿using System;
 using DG.Tweening;
+using KCGT.Other;
 using KCGT.Presenters.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -59,7 +60,10 @@ namespace KCGT.Views.UI
             var info = GetNextActionCubeInfo(tuple.cubeSprite, tuple.position);
 
             info.Transform.SetParent(_destroyHoleTransform);
-            info.Transform.DOMove(tuple.position - new Vector3(0, 600f, 0), 0.8f);
+            info.Transform.DOMove(tuple.position - new Vector3(
+                    0,
+                    600f * ScalingUtil.yScaling, 0),
+                    0.8f);
         }
 
         private void ResetCube(ActionCubeInfo info, Sprite cubeSprite, Vector3 position)

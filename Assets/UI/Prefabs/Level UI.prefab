@@ -777,7 +777,7 @@ MonoBehaviour:
   - GameObject: {fileID: 2044242360557891402}
     Transform: {fileID: 632866496031143226}
     Image: {fileID: 423623761386158741}
-  _buildZoneTransform: {fileID: 5070829039900696303}
+  _buildZoneTransform: {fileID: 835713098526874051}
   _destroyHoleTransform: {fileID: 709347229627489235}
 --- !u!1 &6536567178712352812
 GameObject:
@@ -3291,7 +3291,7 @@ PrefabInstance:
     - target: {fileID: 7367246842148944510, guid: d7c6a52fa4f54ab49abb230e3b788867,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: -380
       objectReference: {fileID: 0}
     - target: {fileID: 7367246842148944510, guid: d7c6a52fa4f54ab49abb230e3b788867,
         type: 3}

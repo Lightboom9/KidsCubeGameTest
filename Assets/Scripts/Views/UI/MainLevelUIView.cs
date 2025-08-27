@@ -6,30 +6,33 @@ namespace KCGT.Views.UI
     public class MainLevelUIView : BaseView<MainLevelUIPresenter>
     {
         [SerializeField]
-        private CubeScrollElementView[] _cubeScrollElementViews;
+        private CubeScrollView _cubeScrollView;
 
         [SerializeField]
         private DraggedCubeView _draggedCubeView;
+
+        [SerializeField]
+        private BuildZoneView _buildZoneView;
+
+        [SerializeField]
+        private ActionCubesView _actionCubesView;
+
+        [SerializeField]
+        private CubeHoleView _cubeHoleView;
+
+        [SerializeField]
+        private HintTextView _hintView;
 
         protected override void OnAttached()
         {
             base.OnAttached();
 
-            for (var i = 0; i < _cubeScrollElementViews.Length; i++)
-            {
-                if (i < _presenter.cubePresenters.Length)
-                {
-                    _cubeScrollElementViews[i].gameObject.SetActive(true);
-
-                    Bind(_cubeScrollElementViews[i], _presenter.cubePresenters[i]);
-                }
-                else
-                {
-                    _cubeScrollElementViews[i].gameObject.SetActive(false);
-                }
-            }
-
+            Bind(_cubeScrollView, _presenter.cubeScrollPresenter);
             Bind(_draggedCubeView, _presenter.draggedCubePresenter);
+            Bind(_buildZoneView, _presenter.buildZonePresenter);
+            Bind(_actionCubesView, _presenter.actionCubesPresenter);
+            Bind(_cubeHoleView, _presenter.cubeHolePresenter);
+            Bind(_hintView, _presenter.hintTextPresenter);
         }
     }
 }

@@ -25,6 +25,11 @@ namespace KCGT.Presenters
             _boundSubscriptions.Add(observable.Subscribe(action));
         }
 
+        protected void Bind<TBind>(IObservable<TBind> observable, Subject<TBind> subject)
+        {
+            Bind(observable, subject.OnNext);
+        }
+
         public void AttachView()
         {
             _attachedViewsCount++;

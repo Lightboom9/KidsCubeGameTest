@@ -1,5 +1,5 @@
 ﻿using KCGT.Data.Descriptions;
-using KCGT.Presenters.UI;
+using UniRx;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -23,17 +23,15 @@ namespace KCGT.Game
         private bool _isPointerInBuildZone;
         private bool _isPointerInHoleZone;
 
-        public DraggedCubePresenter draggedCubePresenter { get; } = new();
-
-        public CubeHolePresenter cubeHolePresenter { get; }
+        public Subject<Sprite> draggedCubeSpriteChanged { get; } = new();
+        public Subject<bool> draggedCubeVisibilityChanged { get; } = new();
+        public Subject<Vector3> draggedCubePositionChanged { get; } = new();
 
         public Vector2 lastDragEndPosition { get; private set; }
 
         public CubeDragController(GameController gameController)
         {
             _gameController = gameController;
-
-            cubeHolePresenter = new(_gameController);
         }
 
         public void OnCubeDragStart(DraggedCubeDestination destination, CubeDescription cubeDescription, PointerEventData ped)
@@ -46,9 +44,9 @@ namespace KCGT.Game
             _isDragging = true;
             _currentDestination = destination;
 
-            draggedCubePresenter.cubeSpriteChanged.OnNext(cubeDescription.CubeSprite);
-            draggedCubePresenter.visibilityChanged.OnNext(true);
-            draggedCubePresenter.dragged.OnNext(ped);
+            draggedCubeSpriteChanged.OnNext(cubeDescription.CubeSprite);
+            draggedCubeVisibilityChanged.OnNext(true);
+            draggedCubePositionChanged.OnNext(ped.position);
         }
 
         public void OnCubeDragged(PointerEventData ped)
@@ -58,7 +56,7 @@ namespace KCGT.Game
                 return;
             }
 
-            draggedCubePresenter.dragged.OnNext(ped);
+            draggedCubePositionChanged.OnNext(ped.position);
         }
 
         public void OnCubeDragEnded(CubeDescription cubeDescription, PointerEventData ped)
@@ -81,15 +79,11 @@ namespace KCGT.Game
                     {
                         if (_isPointerInHoleZone)
                         {
-                            _gameController.levels.actionCubesPresenter.playHoleAnimation.OnNext((
-                                cubeDescription.CubeSprite,
-                                ped.position));
+                            _gameController.action.PlayCubeHoleAnimation(cubeDescription.CubeSprite, ped.position);
                         }
                         else
                         {
-                            _gameController.levels.actionCubesPresenter.playBuildMissAnimation.OnNext((
-                                cubeDescription.CubeSprite,
-                                ped.position));
+                            _gameController.action.PlayBuildCubeMissAnimation(cubeDescription.CubeSprite, ped.position);
                         }
 
                         _gameController.hints.ShowHintTerm("hint.build_hole_miss.text");
@@ -101,9 +95,7 @@ namespace KCGT.Game
                     {
                         _gameController.levels.OnCubeDraggedToHole();
 
-                        _gameController.levels.actionCubesPresenter.playHoleAnimation.OnNext((
-                            cubeDescription.CubeSprite,
-                            ped.position));
+                        _gameController.action.PlayCubeHoleAnimation(cubeDescription.CubeSprite, ped.position);
                     }
                     else
                     {
@@ -113,7 +105,7 @@ namespace KCGT.Game
                     break;
             }
 
-            draggedCubePresenter.visibilityChanged.OnNext(false);
+            draggedCubeVisibilityChanged.OnNext(false);
 
             _isDragging = false;
         }

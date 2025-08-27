@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 7020047580785336903}
   - component: {fileID: 8735294628701350406}
   - component: {fileID: 6379545444147547604}
+  - component: {fileID: 1224260729200294606}
   m_Layer: 5
   m_Name: Scroll
   m_TagString: Untagged
@@ -151,6 +152,39 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1224260729200294606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799578071110545678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b3d8befdd44460d9a7d71fe9078fa96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _cubeScrollElementViews:
+  - {fileID: 1098328487603538346}
+  - {fileID: 5171147805826974603}
+  - {fileID: 328303719628190176}
+  - {fileID: 5682620982432096715}
+  - {fileID: 760934400492222081}
+  - {fileID: 7577612467685734361}
+  - {fileID: 1831169413029177735}
+  - {fileID: 5802351471597715924}
+  - {fileID: 7931554261208896208}
+  - {fileID: 845297704904446309}
+  - {fileID: 5232917267291440418}
+  - {fileID: 2510292680846615281}
+  - {fileID: 5662839393141284431}
+  - {fileID: 799170335656427574}
+  - {fileID: 3079006025778787631}
+  - {fileID: 1987789743102901456}
+  - {fileID: 6971109807389842403}
+  - {fileID: 7237637332005185259}
+  - {fileID: 5780007477651677615}
+  - {fileID: 1131992250802988346}
 --- !u!1 &1347129235202348937
 GameObject:
   m_ObjectHideFlags: 0
@@ -483,28 +517,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed7019237714467db1b14b90d3747c26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cubeScrollElementViews:
-  - {fileID: 1098328487603538346}
-  - {fileID: 5171147805826974603}
-  - {fileID: 328303719628190176}
-  - {fileID: 5682620982432096715}
-  - {fileID: 760934400492222081}
-  - {fileID: 7577612467685734361}
-  - {fileID: 1831169413029177735}
-  - {fileID: 5802351471597715924}
-  - {fileID: 7931554261208896208}
-  - {fileID: 845297704904446309}
-  - {fileID: 5232917267291440418}
-  - {fileID: 2510292680846615281}
-  - {fileID: 5662839393141284431}
-  - {fileID: 799170335656427574}
-  - {fileID: 3079006025778787631}
-  - {fileID: 1987789743102901456}
-  - {fileID: 6971109807389842403}
-  - {fileID: 7237637332005185259}
-  - {fileID: 5780007477651677615}
-  - {fileID: 1131992250802988346}
+  _cubeScrollView: {fileID: 1224260729200294606}
   _draggedCubeView: {fileID: 7610941247810318228}
+  _buildZoneView: {fileID: 7168886949977902767}
+  _actionCubesView: {fileID: 3864305601609880075}
+  _cubeHoleView: {fileID: 1406783277894235550}
+  _hintView: {fileID: 8026635672314238843}
 --- !u!114 &7272758593241274306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -518,10 +536,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mainLevelUIView: {fileID: 6125370285461649051}
-  _buildZoneView: {fileID: 7168886949977902767}
-  _actionCubesView: {fileID: 3864305601609880075}
-  _cubeHoleView: {fileID: 1406783277894235550}
-  _hintView: {fileID: 8026635672314238843}
 --- !u!1 &4163052467468984940
 GameObject:
   m_ObjectHideFlags: 0

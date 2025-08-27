@@ -1,5 +1,4 @@
-﻿using KCGT.Data;
-using KCGT.Data.Descriptions;
+﻿using KCGT.Data.Descriptions;
 using KCGT.DependencyInjection;
 using KCGT.Game;
 
@@ -7,20 +6,23 @@ namespace KCGT.Presenters.UI
 {
     public class MainLevelUIPresenter : BasePresenter
     {
-        private readonly GameData _gameData = Injector.Inject<GameData>();
         private readonly GameController _gameController = Injector.Inject<GameController>();
 
-        public CubeScrollElementPresenter[] cubePresenters { get; }
-
-        public DraggedCubePresenter draggedCubePresenter => _gameController.drag.draggedCubePresenter;
+        public CubeScrollPresenter cubeScrollPresenter { get; }
+        public DraggedCubePresenter draggedCubePresenter { get; }
+        public BuildZonePresenter buildZonePresenter { get; }
+        public ActionCubesPresenter actionCubesPresenter { get; }
+        public CubeHolePresenter cubeHolePresenter { get; }
+        public HintTextPresenter hintTextPresenter { get; }
 
         public MainLevelUIPresenter(LevelDescription levelDescription)
         {
-            cubePresenters = new CubeScrollElementPresenter[levelDescription.AvailableCubes.Length];
-            for (var i = 0; i < levelDescription.AvailableCubes.Length; i++)
-            {
-                cubePresenters[i] = new(_gameData.cubeDescriptions[levelDescription.AvailableCubes[i]]);
-            }
+            cubeScrollPresenter = new(levelDescription.AvailableCubes);
+            draggedCubePresenter = new();
+            buildZonePresenter = new(_gameController.levels.currentTowerModel);
+            actionCubesPresenter = new();
+            cubeHolePresenter = new();
+            hintTextPresenter = new();
         }
     }
 }

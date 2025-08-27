@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using KCGT.Presenters;
 using UniRx;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace KCGT.Views
 {
@@ -55,6 +56,11 @@ namespace KCGT.Views
 
         public void Detach()
         {
+            if (!isAttached)
+            {
+                return;
+            }
+
             _presenter.DetachView();
 
             OnDetached();
@@ -72,6 +78,11 @@ namespace KCGT.Views
         protected void Bind<TBind>(IObservable<TBind> observable, Action<TBind> action)
         {
             _boundSubscriptions.Add(observable.Subscribe(action));
+        }
+
+        protected void Bind(Button button, Action action)
+        {
+            Bind(button.OnClickAsObservable(), _ => action());
         }
 
         public void Dispose()

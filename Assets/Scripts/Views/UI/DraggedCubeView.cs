@@ -22,7 +22,7 @@ namespace KCGT.Views.UI
 
             Bind(_presenter.cubeSpriteChanged, OnCubeSpriteChanged);
             Bind(_presenter.visibilityChanged, OnVisibilityChanged);
-            Bind(_presenter.dragged, OnCubeDragged);
+            Bind(_presenter.positionChanged, OnPositionChanged);
         }
 
         private void OnCubeSpriteChanged(Sprite sprite)
@@ -35,9 +35,9 @@ namespace KCGT.Views.UI
             _gameObject.SetActive(dragged);
         }
 
-        private void OnCubeDragged(PointerEventData ped)
+        private void OnPositionChanged(Vector3 position)
         {
-            _transform.position = ped.position;
+            _transform.position = position;
         }
     }
 }

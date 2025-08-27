@@ -29,15 +29,12 @@ namespace KCGT.Game
         private readonly GameCore _gameCore = Injector.Inject<GameCore>();
         private readonly DataStorage _dataStorage = Injector.Inject<DataStorage>();
 
-        private CubeTowerModel _currentTowerModel;
         private LevelDescription _currentLevelDescription;
         private Ruleset _currentLevelRuleset;
 
+        public CubeTowerModel currentTowerModel { get; private set; }
+
         public MainLevelUIPresenter mainLevelUIPresenter { get; private set; }
-
-        public BuildZonePresenter buildZonePresenter { get; private set; }
-
-        public ActionCubesPresenter actionCubesPresenter { get; private set; }
 
         public int nextRemovedCubeIndex { get; set; } = -1;
 
@@ -50,15 +47,13 @@ namespace KCGT.Game
         {
             _currentLevelDescription = _gameData.levelDescriptions[levelName];
 
-            _currentTowerModel = _gameCore.cubeTowerModelOnLevel[levelName];
+            currentTowerModel = _gameCore.cubeTowerModelOnLevel[levelName];
 
             _currentLevelRuleset = _gameCore.rulesetFactory.CreateRuleset(
                 _currentLevelDescription.Ruleset,
-                _currentTowerModel);
+                currentTowerModel);
 
             mainLevelUIPresenter = new(_currentLevelDescription);
-            buildZonePresenter = new(_currentTowerModel);
-            actionCubesPresenter = new();
         }
 
         public void OnCubeDraggedToBuildZone(CubeDescription cubeDescription, PointerEventData ped)
@@ -79,17 +74,17 @@ namespace KCGT.Game
                         break;
                 }
 
-                actionCubesPresenter.playBuildMissAnimation.OnNext((cubeDescription.CubeSprite, ped.position));
+                _gameController.action.PlayBuildCubeMissAnimation(cubeDescription.CubeSprite, ped.position);
 
                 return;
             }
 
-            if (_currentTowerModel.currentCubes.Count == 0)
+            if (currentTowerModel.currentCubes.Count == 0)
             {
-                _currentTowerModel.towerOriginPosition = ped.position;
+                currentTowerModel.towerOriginPosition = ped.position;
             }
 
-            _currentTowerModel.AddCube(cubeDescription.Cube);
+            currentTowerModel.AddCube(cubeDescription.Cube);
 
             _gameController.hints.ShowHintTerm("success.cube_added.text");
 
@@ -105,7 +100,7 @@ namespace KCGT.Game
                 return;
             }
 
-            _currentTowerModel.RemoveCube(nextRemovedCubeIndex);
+            currentTowerModel.RemoveCube(nextRemovedCubeIndex);
 
             nextRemovedCubeIndex = -1;
 
@@ -121,12 +116,12 @@ namespace KCGT.Game
                 return CubeAdditionResult.Error_RulesetViolation;
             }
 
-            if (_currentTowerModel.currentCubes.Count > 0)
+            if (currentTowerModel.currentCubes.Count > 0)
             {
-                var minX = _currentTowerModel.towerOriginPosition.x - CubeSideHeight * 2.25f;
-                var maxX = _currentTowerModel.towerOriginPosition.x + CubeSideHeight * 2.25f;
-                var minY = _currentTowerModel.towerOriginPosition.y +
-                           (_currentTowerModel.currentCubes.Count - 1) * CubeSideHeight + CubeSideHeight * 0.5f;
+                var minX = currentTowerModel.towerOriginPosition.x - CubeSideHeight * 2.25f;
+                var maxX = currentTowerModel.towerOriginPosition.x + CubeSideHeight * 2.25f;
+                var minY = currentTowerModel.towerOriginPosition.y +
+                           (currentTowerModel.currentCubes.Count - 1) * CubeSideHeight + CubeSideHeight * 0.5f;
 
                 if (minY + CubeSideHeight * 0.5f > Screen.height)
                 {

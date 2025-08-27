@@ -8,24 +8,12 @@ namespace KCGT
     /// <summary>
     /// Контроллер для уровней, используется по сути только для биндинга.
     /// </summary>
-    public class LevelUIController : MonoBehaviour // TODO possibly move all other references into main level ui view?
+    public class LevelUIController : MonoBehaviour
     {
         private GameController _gameController;
 
         [SerializeField]
         private MainLevelUIView _mainLevelUIView;
-
-        [SerializeField]
-        private BuildZoneView _buildZoneView;
-        
-        [SerializeField]
-        private ActionCubesView _actionCubesView;
-
-        [SerializeField]
-        private CubeHoleView _cubeHoleView;
-
-        [SerializeField]
-        private HintTextView _hintView;
 
         private void Start()
         {
@@ -35,10 +23,11 @@ namespace KCGT
             _gameController = Injector.Inject<GameController>();
 
             _mainLevelUIView.Attach(_gameController.levels.mainLevelUIPresenter);
-            _buildZoneView.Attach(_gameController.levels.buildZonePresenter);
-            _actionCubesView.Attach(_gameController.levels.actionCubesPresenter);
-            _cubeHoleView.Attach(_gameController.drag.cubeHolePresenter);
-            _hintView.Attach(_gameController.hints.hintTextPresenter);
+        }
+
+        private void OnDestroy()
+        {
+            _mainLevelUIView.Detach();
         }
     }
 }

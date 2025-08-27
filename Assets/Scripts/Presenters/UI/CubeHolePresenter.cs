@@ -1,15 +1,11 @@
-﻿using KCGT.Game;
+﻿using KCGT.DependencyInjection;
+using KCGT.Game;
 
 namespace KCGT.Presenters.UI
 {
     public class CubeHolePresenter : BasePresenter
     {
-        private readonly GameController _gameController;
-
-        public CubeHolePresenter(GameController gameController)
-        {
-            _gameController = gameController;
-        }
+        private readonly GameController _gameController = Injector.Inject<GameController>();
 
         public void OnPointerEnter()
         {
